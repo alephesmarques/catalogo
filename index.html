@@ -37,7 +37,7 @@ html{scroll-padding-top:120px}
 <header class="top">
   <h1>Catálogo Alephe Marques</h1>
   <p>Fones, acessórios de áudio, cabos, carregadores e controles. Escolha o produto, veja as cores ou versões disponíveis e chame no WhatsApp.</p>
-  <a class="wa-top" id="waTop" href="https://wa.me/5527996613331">WhatsApp (27) 99661-3331</a>
+  <a class="wa-top" id="waTop" href="https://wa.me/5527996613331">WhatsApp (27) 99661-3331</a><a class="pix-top" href="#pagamento">Pagar com Pix</a>
 </header>
 <nav class="bar" aria-label="Seções">
   <input id="q" type="search" placeholder="Buscar produto, marca ou cor…" aria-label="Buscar">
@@ -85,9 +85,28 @@ main{padding:0 max(5vw,16px) 64px;max-width:1320px;margin:0 auto}
 .vazio{padding:40px 0;color:var(--mute)}
 footer{background:var(--pet);color:#cfe5e1;padding:28px max(5vw,16px);font-size:14px}
 footer a{color:#fff}
+.pix{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:#0e4a4b;border-radius:16px;padding:18px;margin:0 0 18px}
+.pix img{width:168px;height:168px;background:#fff;border-radius:12px;padding:6px}
+.pix h2{font:600 20px Sora,sans-serif;color:#fff;margin:0 0 6px}
+.pix .k{font-size:16px;color:#fff;margin:4px 0}
+.pix button{background:#fff;color:#0b3b3c;border:0;border-radius:999px;padding:9px 14px;font-weight:600;margin:6px 6px 0 0;cursor:pointer}
+.pix .av{background:#13595a;border-radius:10px;padding:10px 12px;margin-top:10px;color:#e6f3f1}
+.pix-top{display:inline-block;margin-left:8px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;text-decoration:none}
+
 </style>
 <main id="cat"><p class="vazio">Carregando o catálogo…</p></main>
 <footer>
+  <section class="pix" id="pagamento" aria-label="Pagamento via Pix">
+    <img src="img/pix_qr.svg" alt="QR code Pix de Alephe dos Santos Marques">
+    <div>
+      <h2>Pagamento via Pix</h2>
+      <p class="k">Chave (celular): <b>(27) 99661-3331</b></p>
+      <p class="k">Recebedor: Alephe dos Santos Marques · Mercado Pago</p>
+      <button type="button" onclick="cp('+5527996613331',this)">Copiar chave</button>
+      <button type="button" onclick="cp(PIXCC,this)">Copiar Pix copia e cola</button>
+      <p class="av">Antes de pagar, confirme a disponibilidade pelo WhatsApp e, depois, envie o comprovante. Itens marcados como "em breve" ou "Chegando" ainda estão a caminho.</p>
+    </div>
+  </section>
   <p>Dúvidas ou pedidos pelo WhatsApp: <a href="https://wa.me/5527996613331">(27) 99661-3331</a>. Preços e disponibilidade sujeitos ao estoque.</p>
 </footer>
 
@@ -120,5 +139,6 @@ q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();let any=0;d
 fetch('catalogo.json').then(r=>r.json()).then(j=>{D=j;render()}).catch(()=>{main.innerHTML='<p class="vazio">Não foi possível carregar o catálogo. Chame no WhatsApp: (27) 99661-3331.</p>'});
 }
 </script>
+<script>const PIXCC='00020126360014br.gov.bcb.pix0114+55279966133315204000053039865802BR5925Alephe Dos Santos Marques6009Sao Paulo62230519daqr480913971424468630403CD';function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{const o=b.textContent;b.textContent='Copiado';setTimeout(()=>b.textContent=o,1500)}).catch(()=>prompt('Copie:',t))}</script>
 </body>
 </html>

@@ -33,17 +33,34 @@ html{scroll-padding-top:120px}
 .chips{display:flex;gap:8px;overflow-x:auto;flex:1 1 100%;scrollbar-width:none}
 .chips a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff40;white-space:nowrap}
 .chips a:hover,.chips a:focus-visible{background:#ffffff1f}
+.chips a.on{background:#fff;color:#0b3b3c;border-color:#fff;font-weight:600}
+.secbtn{color:#0b3b3c;background:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center}
+.indice{padding:22px max(5vw,16px) 6px;max-width:1320px;margin:0 auto}
+.indice h2{font-size:clamp(22px,3.4vw,30px);color:var(--pet2);margin-bottom:14px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:10px}
+.igrid a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);min-height:96px}
+.igrid a:hover,.igrid a:focus-visible{border-color:var(--pet2)}
+.igrid .ic{font-size:26px;line-height:1}
+.igrid b{font:600 15px Sora,Inter,sans-serif;margin-top:6px}
+.igrid small{color:var(--mute);font-size:13px}
+.igrid a.eb{border-style:dashed}
+.igrid a.eb small{color:var(--coral)}
+.toind{position:fixed;right:16px;bottom:18px;z-index:6;background:var(--pet);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 16px;border-radius:999px;box-shadow:0 6px 18px #0004;opacity:0;pointer-events:none;transition:opacity .2s}
+.toind.show{opacity:1;pointer-events:auto}
+.secav{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);max-width:820px}
 </style>
 <header class="top">
   <h1>Catálogo Alephe Marques</h1>
-  <p>Fones, acessórios de áudio, cabos, carregadores e controles. Escolha o produto, veja as cores ou versões disponíveis e chame no WhatsApp.</p>
+  <p>Fones, acessórios de áudio, cabos, carregadores, games, suplementos e mais. Escolha o produto, veja as cores ou versões disponíveis e chame no WhatsApp.</p>
   <a class="wa-top" id="waTop" href="https://wa.me/5527996613331">WhatsApp (27) 99661-3331</a><a class="pix-top" href="#pagamento">Pagar com Pix</a>
-  <p class="manut" role="status"><b>🔧 Catálogo em atualização.</b> Estamos melhorando a página: alguns produtos e preços podem mudar nas próximas horas. Para orçamentos e disponibilidade, chame no WhatsApp.</p>
 </header>
 <nav class="bar" aria-label="Seções">
   <input id="q" type="search" placeholder="Buscar produto, marca ou cor…" aria-label="Buscar">
+  <a class="secbtn" href="#indice" aria-label="Ver todas as seções">☰ Seções</a>
   <div class="chips" id="chips"></div>
 </nav>
+<section class="indice" id="indice" aria-labelledby="ind-t"><h2 id="ind-t">O que você procura?</h2><div class="igrid" id="igrid"></div></section>
+<a class="toind" id="toind" href="#indice" aria-label="Voltar ao índice">↑ Índice</a>
 
 <style>
 main{padding:0 max(5vw,16px) 64px;max-width:1320px;margin:0 auto}
@@ -92,7 +109,6 @@ footer a{color:#fff}
 .pix .k{font-size:16px;color:#fff;margin:4px 0}
 .pix button{background:#fff;color:#0b3b3c;border:0;border-radius:999px;padding:9px 14px;font-weight:600;margin:6px 6px 0 0;cursor:pointer}
 .pix .av{background:#13595a;border-radius:10px;padding:10px 12px;margin-top:10px;color:#e6f3f1}
-.top .manut{margin:16px 0 0;max-width:62ch;background:#fff3cd;color:#5c4400;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
 .pix-top{display:inline-block;margin-left:8px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px;text-decoration:none}
 
 </style>
@@ -131,14 +147,20 @@ const card=m=>{
 };
 const render=()=>{
   const partes=[];D.secoes.forEach(s=>{let p=partes.find(x=>x.id===s.parte);if(!p)partes.push(p={id:s.parte,nome:s.parteNome,secs:[]});p.secs.push(s)});
-  chips.innerHTML=D.secoes.map(s=>`<a href="#${s.id}">${esc(s.nome)}</a>`).join('');
-  main.innerHTML=partes.map(p=>`<section class="parte" id="p-${p.id}"><h2>${esc(p.nome)}</h2><div class="aviso">${esc(p.id==='carga'?D.preludios.Carregamento:D.preludios.Demais)}</div>${p.secs.map(s=>`<section class="sec" id="${s.id}"><h3>${esc(s.nome)}</h3><div class="grid">${s.itens.map(card).join('')}</div></section>`).join('')}</section>`).join('')+'<p class="vazio" id="nada" hidden>Nada encontrado. Tente outra palavra ou chame no WhatsApp.</p>';
+  chips.innerHTML=D.secoes.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(s.nome)}</a>`).join('');
+  const IC={fones:'🎧','acessorios-audio':'🎛️','cabos-carregadores':'🔌',outros:'🧺',cabos:'🔌',carregadores:'⚡',adaptadores:'🔁',suportes:'🧲',games:'🎮',suplementos:'💪',garrafas:'🥤',celulares:'📱',livros:'📚',eletricos:'🛵',kits:'🎁'};
+  document.getElementById('igrid').innerHTML=D.secoes.map(s=>{const n=s.itens.length,eb=!n;return `<a href="#${s.id}"${eb?' class="eb"':''}><span class="ic" aria-hidden="true">${IC[s.id]||'•'}</span><b>${esc(s.nome)}</b><small>${eb?(s.id==='eletricos'?'Sob encomenda':'Em breve'):n+(n>1?' produtos':' produto')}</small></a>`}).join('');
+  main.innerHTML=partes.map(p=>`<section class="parte" id="p-${p.id}"><h2>${esc(p.nome)}</h2>${p.secs.some(s=>s.itens.length)?`<div class="aviso">${esc(p.id==='carga'?D.preludios.Carregamento:D.preludios.Demais)}</div>`:''}${p.secs.map(s=>`<section class="sec" id="${s.id}">${p.secs.length>1?`<h3>${esc(s.nome)}</h3>`:''}${s.itens.length?`<div class="grid">${s.itens.map(card).join('')}</div>`:`<p class="secav">${esc(s.aviso||'Em breve.')}</p>`}</section>`).join('')}</section>`).join('')+'<p class="vazio" id="nada" hidden>Nada encontrado. Tente outra palavra ou chame no WhatsApp.</p>';
 };
 main.addEventListener('scroll',()=>{},true);
 document.addEventListener('scroll',e=>{const s=e.target;if(!(s instanceof Element)||!s.classList.contains('slides'))return;const i=Math.round(s.scrollLeft/s.clientWidth);s.parentElement.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},true);
 main.addEventListener('click',e=>{const b=e.target.closest('.nav');if(!b)return;const s=b.parentElement.querySelector('.slides');const n=s.children.length,i=Math.round(s.scrollLeft/s.clientWidth);const j=b.classList.contains('n')?(i+1)%n:(i-1+n)%n;s.scrollTo({left:j*s.clientWidth,behavior:'smooth'})});
-q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();let any=0;document.querySelectorAll('.card').forEach(c=>{const ok=!t||c.dataset.s.includes(t);c.hidden=!ok;any+=ok});document.querySelectorAll('.sec').forEach(s=>s.hidden=!s.querySelector('.card:not([hidden])'));document.querySelectorAll('.parte').forEach(p=>p.hidden=!p.querySelector('.sec:not([hidden])'));document.getElementById('nada').hidden=!!any});
-fetch('catalogo.json').then(r=>r.json()).then(j=>{D=j;render()}).catch(()=>{main.innerHTML='<p class="vazio">Não foi possível carregar o catálogo. Chame no WhatsApp: (27) 99661-3331.</p>'});
+q.addEventListener('input',()=>{ind.hidden=!!q.value.trim();const t=q.value.trim().toLowerCase();let any=0;document.querySelectorAll('.card').forEach(c=>{const ok=!t||c.dataset.s.includes(t);c.hidden=!ok;any+=ok});document.querySelectorAll('.sec').forEach(s=>s.hidden=!s.querySelector('.card:not([hidden])'));document.querySelectorAll('.parte').forEach(p=>p.hidden=!p.querySelector('.sec:not([hidden])'));document.getElementById('nada').hidden=!!any});
+const ind=document.getElementById('indice'),toind=document.getElementById('toind');
+const spy=()=>{toind.classList.toggle('show',ind.getBoundingClientRect().bottom<0);let cur=null;document.querySelectorAll('.sec').forEach(s=>{if(!s.hidden&&s.getBoundingClientRect().top<160)cur=s.id});chips.querySelectorAll('a').forEach(a=>{const on=a.dataset.id===cur;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})};
+addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
+q.addEventListener('input',()=>{if(!q.value.trim())document.querySelectorAll('.sec').forEach(x=>{if(x.querySelector('.secav')){x.hidden=false;x.closest('.parte').hidden=false}})});
+fetch('catalogo.json').then(r=>r.json()).then(j=>{D=j;render();spy()}).catch(()=>{main.innerHTML='<p class="vazio">Não foi possível carregar o catálogo. Chame no WhatsApp: (27) 99661-3331.</p>'});
 }
 </script>
 <script>const PIXCC='00020126360014br.gov.bcb.pix0114+55279966133315204000053039865802BR5925Alephe Dos Santos Marques6009Sao Paulo62230519daqr480913971424468630403CD';function cp(t,b){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{const o=b.textContent;b.textContent='Copiado';setTimeout(()=>b.textContent=o,1500)}).catch(()=>prompt('Copie:',t))}</script>
